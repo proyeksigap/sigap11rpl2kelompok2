@@ -1,0 +1,963 @@
+/* [PENANDA 1: IMPORT FONT & VARIABEL TEMA] */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Baloo+2:wght@700;800&family=Fredoka:wght@500;600;700&display=swap');
+:root {
+  --green:#20894c;
+  --dark:#145b36;
+  --cream:#fff9e9;
+  --ink:#21452f;
+  --forest:#174c2e;
+  --leaf:#48b52d;
+  --leaf2:#8cda43;
+  --wood:#754016;
+  --wood-light:#c47b39;
+  --gold:#ffd54a;
+  --sky:#78c9ed;
+  --blue:#2789c5;
+  --purple:#8554b5
+}
+
+/* [PENANDA 2: RESET DASAR & BODY] */
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  min-height:100vh;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+  background:#183a25;
+  font-family:Nunito,sans-serif;
+  color:var(--ink)
+}
+button,input {
+  font:inherit;
+  cursor:pointer
+}
+
+/* [PENANDA 3: BACKGROUND GAMBAR LAYAR PENUH] */
+.forest-backdrop {
+  position:fixed;
+  inset:0;
+  background:url("background-game-kebersihan.png") center/cover no-repeat, linear-gradient(135deg,#225b36,#143a22);
+  filter:saturate(1.08);
+  z-index:-2
+}
+.forest-backdrop:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#102d1d29,#12331f42)
+}
+
+/* [PENANDA 4: KONTAINER UTAMA APLIKASI & BACKGROUND GAMBAR] */
+.app {
+  position:relative;
+  width:min(100%,560px);
+  min-height:900px;
+  margin:auto;
+  padding:16px 18px 24px;
+  border:9px solid #64330f;
+  border-radius:28px;
+  background:url("background-game-kebersihan.png") center/cover no-repeat, linear-gradient(180deg,#7ecbed 0%,#d6f2c1 47%,#75c45c 100%);
+  box-shadow:0 0 0 5px #e7b36b,0 22px 55px #071b0dbb;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column
+}
+.app:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(180deg,#ffffff38,#d9f4c44a 52%,#246a2a47)
+}
+.app:after {
+  content:"";
+  position:absolute;
+  left:-40px;
+  right:-40px;
+  bottom:-100px;
+  height:220px;
+  background:radial-gradient(ellipse at 50% 0%,#a4e66bcc,#398e42b8 75%);
+  border-radius:50% 50% 0 0;
+  z-index:0;
+  pointer-events:none
+}
+.app>* {
+  position:relative;
+  z-index:1
+}
+
+/* [PENANDA 5: HEADER LOGO & TOMBOL MINI] */
+header {
+  height:48px;
+  flex:0 0 48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:0 8px;
+  background:linear-gradient(180deg,#bd7838,#824318);
+  border:4px solid #512707;
+  border-radius:20px;
+  box-shadow:0 6px 0 #512707;
+  margin-bottom:8px
+}
+.logo {
+  font:700 30px Fredoka,sans-serif;
+  color:#ffe45a;
+  letter-spacing:1.5px;
+  text-shadow:0 3px #4b2608
+}
+.mini {
+  border:3px solid #542a09;
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  padding:4px;
+  background:linear-gradient(#f5c36d,#b66a2e);
+  color:#fff;
+  font-size:18px;
+  font-weight:900;
+  box-shadow:0 4px 0 #542a09
+}
+
+/* [PENANDA 6: TRANSISI HALAMAN / SCREEN] */
+.screen {
+  display:none;
+  flex:1;
+  min-height:0;
+  overflow:visible;
+  padding:8px 4px 18px
+}
+.screen.active {
+  display:block;
+  animation:forestPop .3s ease-out
+}
+@keyframes forestPop {
+  from {
+    opacity:0;
+    transform:translateY(10px) scale(.99)
+  }
+  to {
+    opacity:1;
+    transform:none
+  }
+}
+
+/* [PENANDA 7: HERO BANNER AWAL & MENU] */
+.hero {
+  margin:8px 0 12px;
+  padding:14px 18px;
+  position:relative;
+  overflow:hidden;
+  border:6px solid #67370f;
+  border-radius:28px;
+  background:linear-gradient(145deg,#fdf2d7f2,#ffe9b5f2 60%,#f9d78bf2);
+  box-shadow:0 8px 0 #67370f,0 15px 25px #1b512d40
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:2px dashed #d4a56b;
+  border-radius:18px;
+  pointer-events:none
+}
+.hero>div {
+  position:relative;
+  z-index:1
+}
+.tag {
+  font:700 12px Fredoka,sans-serif;
+  letter-spacing:1.5px;
+  color:#327e38;
+  margin:0
+}
+.hero h1 {
+  font:700 54px/.85 Fredoka,sans-serif;
+  color:#fff;
+  -webkit-text-stroke:3px #246b2e;
+  text-shadow:0 7px 0 #174c22,3px 4px 0 #174c22;
+  margin:10px 0
+}
+.hero h2 {
+  font:700 18px/1.25 Fredoka,sans-serif;
+  color:#9a4e16;
+  margin:8px 0
+}
+#start .hero h2, #home .hero .tag {
+  display:inline-block;
+  max-width:100%;
+  margin:8px 0;
+  padding:7px 12px;
+  border-radius:14px;
+  background:linear-gradient(90deg,#218c45,#55b84b);
+  color:#fff;
+  font:700 clamp(13px,2.5vw,17px)/1.25 Fredoka,sans-serif;
+  letter-spacing:.5px;
+  text-shadow:0 2px #145b2c;
+  box-shadow:0 3px 0 #176431
+}
+#home .hero {
+  background:linear-gradient(135deg,#fff2bdf5 0%,#ffdf8df5 52%,#c9ef9bf5 100%);
+  border-color:#fff7d9;
+  box-shadow:0 8px 0 #744018,0 14px 26px #174c2e45
+}
+#home .hero h2 {
+  max-width:520px;
+  font:700 clamp(21px,4.4vw,32px)/1.12 Fredoka,sans-serif;
+  color:#a34f16;
+  text-shadow:1px 2px #fff7d9
+}
+#start .hero p:last-child, #home .hero p:last-child {
+  display:inline-block;
+  margin:10px 0 0;
+  padding:9px 13px;
+  border-radius:14px;
+  background:#fff9e7;
+  color:#356c35;
+  font:800 clamp(13px,2.7vw,16px)/1.3 Nunito,sans-serif;
+  box-shadow:0 3px 0 #d5b777
+}
+
+/* [PENANDA 8: MENU UTAMA & TOMBOL KEMBALI KE HALAMAN AWAL] */
+#home .menu {
+  display:flex !important;
+  flex-direction:column !important;
+  flex-wrap:nowrap !important;
+  width:min(100%,560px);
+  max-width:560px;
+  margin:18px auto;
+  gap:12px
+}
+#home .menu button {
+  display:block;
+  width:100%;
+  min-height:84px;
+  border:4px solid #fff4d8;
+  border-radius:22px;
+  padding:13px 14px;
+  text-align:center;
+  color:#fff;
+  font:700 21px Fredoka,sans-serif;
+  text-shadow:0 2px 2px #193b20;
+  box-shadow:0 7px 0 #57300f,0 10px 18px #163e2750;
+  transition:transform .12s,filter .12s
+}
+#home .menu button:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.06)
+}
+#home .menu button:active {
+  transform:translateY(3px);
+  box-shadow:0 3px 0 #57300f
+}
+#home .menu button:nth-child(1) {
+  background:linear-gradient(#ffe15c,#ed9b17);
+  border-color:#fff0b9
+}
+#home .menu button:nth-child(2) {
+  background:linear-gradient(#73d8ef,#258ac1)
+}
+#home .menu button:nth-child(3) {
+  background:linear-gradient(#ffbd5b,#d96e27)
+}
+#home .menu button:nth-child(4) {
+  background:linear-gradient(#b995e7,#7549ae)
+}
+#home .menu button.back-start-btn {
+  min-height:66px;
+  background:linear-gradient(#fff4d5,#e5be7e);
+  color:#5c300e;
+  border-color:#fff9e6;
+  text-shadow:0 1px 0 #fff7e2;
+  font-size:18px
+}
+#home .menu small {
+  display:block;
+  font:700 11px Nunito,sans-serif;
+  margin-top:4px;
+  opacity:.95
+}
+.foot {
+  text-align:center;
+  font:700 13px Fredoka,sans-serif;
+  color:#fdf6d8;
+  text-shadow:0 2px 3px #24512a;
+  margin:14px auto
+}
+
+/* [PENANDA 9: HEADER SUB-HALAMAN & TOMBOL KEMBALI] */
+.heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:10px 0 16px;
+  padding:12px 16px;
+  background:linear-gradient(#c98140,#8b4b1d);
+  border:4px solid #552b0c;
+  border-radius:22px;
+  box-shadow:0 6px 0 #552b0c
+}
+.heading h2 {
+  font:700 22px Fredoka,sans-serif;
+  margin:0;
+  color:#fff5d9;
+  text-shadow:0 2px #542b0e
+}
+.back {
+  border:3px solid #5b2d0c;
+  border-radius:12px;
+  background:linear-gradient(#fff4d5,#edc98e);
+  color:#67360f;
+  font-size:21px;
+  font-weight:900;
+  width:42px;
+  height:42px;
+  box-shadow:0 4px #552b0c
+}
+
+/* [PENANDA 10: GRID PEMILIHAN LEVEL] */
+.legend {
+  text-align:center;
+  color:#fff7d8;
+  text-shadow:0 2px 3px #1b512a;
+  font:700 13px Fredoka,sans-serif;
+  margin:12px 0
+}
+.level-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  padding:6px
+}
+.tile {
+  border:3px solid #fff0c5;
+  border-radius:17px;
+  min-height:70px;
+  background:linear-gradient(#a9df77,#64b64a);
+  color:white;
+  font:700 13px Fredoka,sans-serif;
+  box-shadow:0 5px #65350e,0 7px 10px #214d2d45;
+  text-shadow:0 1px 2px #57300f
+}
+.tile.medium {
+  background:linear-gradient(#ffd16c,#e99a2c);
+  box-shadow:0 5px #9b5d16
+}
+.tile.hard {
+  background:linear-gradient(#f58b71,#d44e42);
+  box-shadow:0 5px #8e3029
+}
+.tile.locked {
+  border-color:#e2e1d5;
+  background:linear-gradient(#d7ded2,#9ba99a);
+  box-shadow:0 5px #687768;
+  color:#465345;
+  text-shadow:none
+}
+.tile strong {
+  display:block;
+  font:700 25px Fredoka,sans-serif
+}
+.tile small {
+  font-size:9px
+}
+
+/* [PENANDA 11: PANEL KARTU & PENGATURAN] */
+.panel, .question {
+  background:linear-gradient(145deg,#fff8e8f5,#f5dfb5f5);
+  border:5px solid #704017;
+  border-radius:25px;
+  padding:16px;
+  box-shadow:0 7px 0 #63340f,0 12px 22px #1d4b2e40
+}
+.setting {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:16px 4px;
+  border-bottom:1px solid #dfc79f;
+  color:#56330f;
+  font:800 15px Fredoka,sans-serif
+}
+.setting:last-child {
+  border:0
+}
+.toggle, .lang {
+  border:2px solid #704017;
+  border-radius:10px;
+  padding:9px 12px;
+  background:linear-gradient(#f9e6c0,#d7b47b);
+  color:#63360f;
+  font-weight:900;
+  box-shadow:0 3px #704017
+}
+.toggle.on, .lang.active {
+  background:linear-gradient(#8fe14e,#39a52b);
+  color:#fff;
+  border-color:#276d1c
+}
+
+/* [PENANDA 12: PAPAN SKOR] */
+.scorehead, .score-row {
+  display:grid;
+  grid-template-columns:36px 1fr 70px;
+  gap:8px;
+  padding:11px 5px
+}
+.scorehead {
+  color:#704017;
+  font:700 12px Fredoka,sans-serif
+}
+.score-row {
+  border-top:1px solid #e3c99f;
+  color:#4c351c;
+  font-size:13px;
+  font-weight:800
+}
+.score-row strong {
+  text-align:right;
+  color:#2b8d38;
+  font:700 18px Fredoka,sans-serif
+}
+.score-row small {
+  display:block;
+  color:#82947c;
+  font-size:10px
+}
+.empty {
+  text-align:center;
+  padding:25px 8px;
+  color:#66864c;
+  font-size:12px;
+  font-weight:900
+}
+
+/* [PENANDA 13: BAR PERMAINAN, TIMER & SOAL] */
+.gamebar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:10px 0 12px;
+  padding:10px 15px;
+  background:linear-gradient(#bd7838,#824318);
+  border:4px solid #542a09;
+  border-radius:23px;
+  box-shadow:0 6px #542a09;
+  color:#fff8e5
+}
+.gamebar div {
+  text-align:center
+}
+.gamebar small {
+  display:block;
+  color:#ffdf7a;
+  font:700 11px Fredoka,sans-serif
+}
+.gamebar b {
+  font:700 22px Fredoka,sans-serif;
+  color:white
+}
+.gamebar strong {
+  border:3px solid #78470f;
+  border-radius:20px;
+  padding:8px 10px;
+  background:linear-gradient(#fff2b8,#edbb43);
+  color:#78490c;
+  font:700 18px Fredoka,sans-serif;
+  box-shadow:0 4px #63350d
+}
+.timerline {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:18px;
+  background:#fff3d6;
+  border:3px solid #754018;
+  color:#654019;
+  font:700 13px Fredoka,sans-serif
+}
+.track {
+  height:12px;
+  background:#d5c5a5;
+  border:2px solid #815326;
+  border-radius:20px;
+  flex:1;
+  overflow:hidden
+}
+.track i {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#53c747,#e4c638);
+  width:100%
+}
+.question {
+  min-height:175px;
+  margin:14px 0;
+  padding:20px 18px;
+  text-align:center;
+  position:relative
+}
+.question div {
+  font-size:48px
+}
+.question small {
+  font:700 11px Fredoka,sans-serif;
+  color:#9a682b;
+  letter-spacing:1.2px
+}
+.question h2 {
+  font:700 21px/1.25 Fredoka,sans-serif;
+  color:#56300f;
+  margin:8px 0 0
+}
+
+/* [PENANDA 14: PILIHAN JAWABAN, FEEDBACK & DALIL] */
+.answers {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px
+}
+.answer {
+  border:4px solid #fff0d0;
+  border-radius:20px;
+  min-height:60px;
+  padding:12px 15px;
+  text-align:left;
+  color:white;
+  font:700 14px Fredoka,sans-serif;
+  text-shadow:0 1px 2px #21412b65;
+  box-shadow:0 6px #60340f,0 9px 12px #1b4b2d38;
+  transition:transform .12s
+}
+.answer:hover:not(:disabled) {
+  transform:translateY(-2px);
+  filter:brightness(1.06)
+}
+.answer:nth-child(1) {
+  background:linear-gradient(#63baf0,#267dbb);
+  box-shadow:0 6px #174f7d
+}
+.answer:nth-child(2) {
+  background:linear-gradient(#8cdb54,#329b36);
+  box-shadow:0 6px #216b27
+}
+.answer:nth-child(3) {
+  background:linear-gradient(#ffc45f,#e78624);
+  box-shadow:0 6px #9c5515
+}
+.answer:nth-child(4) {
+  background:linear-gradient(#bb9be9,#8052b8);
+  box-shadow:0 6px #54327e
+}
+.answer:disabled {
+  opacity:.95
+}
+.answer.correct {
+  background:linear-gradient(#6ee368,#239638) !important;
+  box-shadow:0 6px #176627 !important;
+  border-color:#e9ffea !important
+}
+.answer.reveal-blue {
+  background:linear-gradient(135deg,#56b8ff,#1872c4) !important;
+  box-shadow:0 6px #0f4982 !important;
+  border-color:#eaf7ff !important;
+  color:#ffffff !important
+}
+.answer.wrong {
+  background:linear-gradient(135deg,#ff6b6b,#c92525) !important;
+  box-shadow:0 6px #851515 !important;
+  border-color:#ffe2e2 !important;
+  color:#ffffff !important;
+  animation:shake .35s ease-in-out
+}
+.feedback {
+  text-align:center;
+  font:700 14px Fredoka,sans-serif;
+  color:#7c321b;
+  min-height:24px;
+  margin:10px 0 4px
+}
+@keyframes shake {
+  0%,100% { transform:translateX(0) }
+  20% { transform:translateX(-7px) }
+  40% { transform:translateX(7px) }
+  60% { transform:translateX(-5px) }
+  80% { transform:translateX(5px) }
+}
+.dalil-box {
+  margin-top:10px;
+  padding:13px 15px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fffdf4,#eef8e6);
+  border:3px solid #2b7a3d;
+  box-shadow:0 4px #1d572a33;
+  color:#1c4726
+}
+.dalil-box .dalil-label {
+  display:block;
+  font:700 11px Fredoka,sans-serif;
+  letter-spacing:1px;
+  color:#1f6d37;
+  margin-bottom:4px
+}
+.dalil-box p {
+  margin:0;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.45
+}
+
+/* [PENANDA 15: HALAMAN HASIL LEVEL / RESULT] */
+.result {
+  text-align:center;
+  padding:14px 6px
+}
+.medal {
+  font-size:66px;
+  animation:floatMedal 2.2s ease-in-out infinite
+}
+@keyframes floatMedal {
+  50% { transform:translateY(-7px) rotate(3deg) }
+}
+.result h2 {
+  font:700 30px Fredoka,sans-serif;
+  color:#23843b;
+  text-shadow:0 2px #fff;
+  margin:4px
+}
+.result p {
+  font-size:13px;
+  font-weight:800;
+  color:#63451f
+}
+.unlock-status {
+  margin:10px auto;
+  padding:10px 14px;
+  border-radius:14px;
+  font-weight:900;
+  font-size:13px
+}
+.unlock-status.unlocked-msg {
+  background:#e3f9e5;
+  border:2px solid #2c9644;
+  color:#175c27
+}
+.unlock-status.locked-msg {
+  background:#ffe5e5;
+  border:2px solid #d43636;
+  color:#8f1919
+}
+.times {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:14px 0
+}
+.timebox {
+  background:#fff8e8;
+  border:2px solid #dfc28e;
+  border-radius:16px;
+  padding:10px 4px;
+  box-shadow:0 4px #b98a4b
+}
+.timebox b {
+  display:block;
+  font:700 20px Fredoka,sans-serif;
+  color:#27883d
+}
+.total {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(#65c943,#258b3a);
+  border:4px solid #f4e5b5;
+  color:white;
+  border-radius:18px;
+  padding:13px 16px;
+  margin:14px 0;
+  font:700 17px Fredoka,sans-serif;
+  box-shadow:0 6px #205e2c
+}
+.total b {
+  font:700 28px Fredoka,sans-serif;
+  color:#fff5a7
+}
+.result-dalils {
+  text-align:left;
+  margin:14px 0;
+  padding:14px;
+  border-radius:18px;
+  background:#fffaf0;
+  border:3px solid #704017
+}
+.result-dalils h3 {
+  margin:0 0 10px;
+  font:700 15px Fredoka,sans-serif;
+  color:#56300f
+}
+.result-dalil-item {
+  padding:9px 11px;
+  border-radius:12px;
+  background:#ffffff;
+  border:1px solid #e3cfa8;
+  margin-bottom:8px;
+  font-size:12px;
+  line-height:1.4
+}
+.result-dalil-item:last-child {
+  margin-bottom:0
+}
+.result-dalil-item b {
+  display:block;
+  color:#21452f;
+  margin-bottom:2px
+}
+.result-dalil-item span {
+  color:#1c6b36;
+  font-weight:700
+}
+.primary, .secondary {
+  width:100%;
+  border:4px solid #fff0ca;
+  border-radius:22px;
+  padding:13px;
+  font:700 17px Fredoka,sans-serif;
+  margin:6px 0;
+  box-shadow:0 6px #63340f
+}
+.primary {
+  background:linear-gradient(#8be34b,#299b35);
+  color:white
+}
+.primary:disabled {
+  background:linear-gradient(#c6cfc4,#96a195);
+  border-color:#e2e6e1;
+  box-shadow:0 4px #687368;
+  color:#3c453c;
+  cursor:not-allowed
+}
+.secondary {
+  background:linear-gradient(#ffe27a,#edaa22);
+  color:#60350e
+}
+
+/* [PENANDA 16: FORM NAMA & KARTU KATEGORI HALAMAN AWAL] */
+.start-panel {
+  margin:12px auto 18px;
+  padding:16px
+}
+.start-panel label, .start-panel h3 {
+  display:block;
+  color:#62380f;
+  font:700 16px Fredoka,sans-serif;
+  margin:0 0 8px
+}
+.start-panel input {
+  width:100%;
+  padding:12px 14px;
+  border:3px solid #c28d50;
+  border-radius:15px;
+  background:#fff9e9;
+  color:#4c321a;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:16px;
+  outline:none
+}
+#start .category-choice {
+  display:grid;
+  grid-template-columns:1fr;
+  max-width:420px;
+  margin:10px auto 16px
+}
+.category-card {
+  min-height:92px;
+  border:4px solid #704017;
+  border-radius:20px;
+  background:linear-gradient(#fff4d9,#e8c58b);
+  color:#60350f;
+  box-shadow:0 6px #60330e;
+  padding:12px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px
+}
+.category-card span {
+  font-size:28px
+}
+.category-card b {
+  font:700 16px Fredoka,sans-serif
+}
+.category-card small {
+  font-size:11px;
+  font-weight:800
+}
+.category-card.selected {
+  background:linear-gradient(#c9f18d,#63bd42);
+  border-color:#f5ffdb;
+  box-shadow:0 6px #286c25;
+  color:#164a20
+}
+
+/* [PENANDA 17: TOMBOL HAPUS SKOR, MODAL KONFIRMASI & TOAST] */
+.score-actions-top {
+  margin:0 0 13px
+}
+.delete-scores {
+  width:100%;
+  border:2px solid #8e201b;
+  border-radius:13px;
+  background:linear-gradient(#ff7770,#cf2f2a);
+  color:white;
+  padding:11px;
+  font:700 14px Fredoka,sans-serif;
+  box-shadow:0 4px #8e201b
+}
+.confirm-overlay {
+  position:fixed;
+  inset:0;
+  background:#102b1dcc;
+  display:grid;
+  place-items:center;
+  z-index:30;
+  padding:20px
+}
+.confirm-box {
+  width:min(100%,380px);
+  background:#fff4d8;
+  border:5px solid #8b4c1d;
+  border-radius:22px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 12px 35px #0007
+}
+.confirm-box p {
+  font-weight:800;
+  line-height:1.45
+}
+.confirm-box button {
+  border:0;
+  border-radius:12px;
+  padding:11px 18px;
+  font-weight:900;
+  margin:5px
+}
+.confirm-yes {
+  background:#d9342c;
+  color:#fff
+}
+.confirm-no {
+  background:#e6d8bd;
+  color:#5a3718
+}
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  background:#704016;
+  border:3px solid #f7d58d;
+  color:white;
+  border-radius:18px;
+  padding:12px 18px;
+  font:800 13px Fredoka,sans-serif;
+  box-shadow:0 5px #492407;
+  z-index:9;
+  transition:.2s
+}
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0)
+}
+
+/* [PENANDA 18: RESPONSIVE MOBILE] */
+@media(max-width:600px) {
+  body {
+    padding:0
+  }
+  .app {
+    width:100%;
+    min-height:100vh;
+    border-radius:0;
+    border-width:5px;
+    padding:12px 13px 20px
+  }
+  .level-grid {
+    grid-template-columns:repeat(3,1fr)
+  }
+}
+
+/* MENU PETUNJUK CARA BERMAIN - KONTEN MUNCUL SAAT DIKLIK */
+.how-to-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 13px 0 15px; padding: 13px 16px;
+  border: 3px solid #3d873d; border-radius: 16px;
+  background: linear-gradient(145deg, #f5ffe9, #dff2c9); color: #216b32;
+  box-shadow: 0 4px 0 #28652e, 0 7px 14px #1d4b2e25;
+  font: 700 16px Fredoka, sans-serif; text-align: left; cursor: pointer;
+  transition: filter .15s, transform .15s;
+}
+.how-to-toggle:hover { filter: brightness(1.04); }
+.how-to-toggle:active { transform: translateY(2px); }
+.how-to-chevron { display: inline-block; font: 900 24px/1 Nunito, sans-serif; transition: transform .2s ease; }
+.how-to-toggle.open .how-to-chevron { transform: rotate(180deg); }
+.how-to-play {
+  margin: 0 0 18px; padding: 14px 15px; border: 3px solid #3d873d;
+  border-radius: 18px; background: linear-gradient(145deg, #f5ffe9f5, #e2f5c9f5);
+  box-shadow: 0 4px 0 #28652e, 0 7px 14px #1d4b2e25; color: #294d2b;
+  animation: howToReveal .2s ease-out;
+}
+.how-to-play[hidden] { display: none !important; }
+.how-to-play ol { margin: 0; padding-left: 23px; }
+.how-to-play li { padding: 5px 0 7px 3px; font: 700 12px/1.5 Nunito, sans-serif; border-bottom: 1px solid #cfe4bd; }
+.how-to-play li:last-child { border-bottom: 0; }
+.how-to-play li::marker { color: #25843c; font: 900 14px Fredoka, sans-serif; }
+.how-to-play li strong { color: #185d2b; }
+.how-to-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 11px; background: #d5efbd; color: #28622e; font: 800 11px/1.4 Nunito, sans-serif; text-align: center; }
+@keyframes howToReveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* PEMBACA SOAL / AKSESIBILITAS */
+.reader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.reader-button {
+  min-height: 46px;
+  padding: 11px 17px;
+  border: 3px solid #f3f9d9;
+  border-radius: 14px;
+  background: linear-gradient(#83d94d, #258b3a);
+  color: #fff;
+  font: 800 14px Fredoka, sans-serif;
+  box-shadow: 0 4px #205e2c;
+  cursor: pointer;
+}
+.reader-button.secondary-reader {
+  background: linear-gradient(#f4e5c4, #d8bd8c);
+  color: #593716;
+  border-color: #fff5df;
+  box-shadow: 0 4px #8b6338;
+}
+.reader-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#readerToggle.on {
+  background: linear-gradient(#8be34b, #299b35);
+  color: white;
+}

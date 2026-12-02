@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SIGAP - Eco Quiz Adventure
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div aria-hidden="true" class="forest-backdrop">
+  </div>
+  <main class="app">
+   <header>
+    <!-- tampilan awal -->
+    <div class="logo">
+     🌿 SIGAP
+    </div>
+   </header>
+   <section class="screen active" id="start">
+    <div class="hero">
+     <div>
+      <p class="tag">
+       SELAMAT DATANG DI
+      </p>
+      <h1>
+       SIGAP
+      </h1>
+      <h2>
+       Siswa Gerak Aktif Peduli Lingkungan
+      </h2>
+      <p>
+       Isi nama lengkap untuk memulai permainan SIGAP ECO QUIZ!
+      </p>
+     </div>
+    </div>
+    <div class="panel start-panel">
+     <label for="startName">
+      NAMA LENGKAP
+     </label>
+     <input autocomplete="name" id="startName" maxlength="50" placeholder="Masukkan nama lengkap Anda"/>
+     <button class="how-to-toggle" id="howToPlayToggle" type="button"
+      aria-expanded="false" aria-controls="howToPlayContent">
+      <span id="howToPlayTitle">📖 PETUNJUK CARA BERMAIN</span>
+      <span class="how-to-chevron" aria-hidden="true">⌄</span>
+     </button>
+     <div class="how-to-play" id="howToPlayContent" hidden>
+      <ol>
+       <li><strong>Masukkan nama lengkap Anda.</strong> Gunakan nama lengkap agar riwayat permainan tercatat dengan benar.</li>
+       <li><strong>Klik MAIN</strong> jika ingin langsung memulai permainan dari level yang tersedia.</li>
+       <li><strong>Klik LEVEL</strong> untuk melihat daftar level yang sudah terbuka dan level yang masih terkunci.</li>
+       <li><strong>Buka PENGATURAN</strong> untuk mengaktifkan atau menonaktifkan efek suara dan musik, serta mengubah bahasa Indonesia atau English.</li>
+       <li><strong>Klik PAPAN SKOR</strong> untuk melihat histori pemain yang sudah memainkan game beserta skor yang diperoleh.</li>
+       <li><strong>Klik KEMBALI KE HALAMAN AWAL</strong> jika ingin mengganti username, lalu masukkan nama lengkap yang baru.</li>
+      </ol>
+      <p class="how-to-note">🌱 Jawab pertanyaan dengan benar, kumpulkan skor, dan lanjutkan petualanganmu!</p>
+     </div>
+     <h3>
+      KATEGORI GAME
+     </h3>
+     <div class="category-choice">
+      <button class="category-card selected" data-startcat="eco" type="button">
+       <span>
+        🌳
+       </span>
+       <b>
+        SIGAP ECO QUIZ
+       </b>
+       <small>
+        50 level · Peduli lingkungan &amp; dalil
+       </small>
+      </button>
+     </div>
+     <button class="primary" id="enterGame" type="button">
+      MULAI PETUALANGAN →
+     </button>
+    </div>
+   </section>
+   <!-- tampilan --> 
+
+   <!-- tampilan menu -->
+   <section class="screen" id="home">
+    <div class="hero">
+     <div>
+      <p class="tag">
+       SISWA GERAK AKTIF PEDULI LINGKUNGAN
+      </p>
+      <h1>
+       SIGAP
+      </h1>
+      <h2>
+       Quiz Peduli Lingkungan
+      </h2>
+      <p>
+       Belajar menjaga lingkungan sambil bermain!
+      </p>
+     </div>
+    </div>
+    <div class="menu">
+     <button data-go="game" id="mainPlay" type="button">
+      <span class="menu-title">▶ MAIN</span>
+     </button>
+
+     <button data-go="levels" type="button">
+      <span class="menu-title">🧩 LEVEL</span>
+     </button>
+
+     <button data-go="settings" type="button">
+      <span class="menu-title">⚙️ PENGATURAN</span>
+     </button>
+
+     <button data-go="scores" type="button">
+      <span class="menu-title">🏆 PAPAN SKOR</span>
+     </button>
+
+     <button class="back-start-btn" id="backToStart" type="button">
+      <span class="menu-title">↩ KEMBALI KE HALAMAN AWAL</span>
+     </button>
+
+    </div>
+    <p class="foot">
+     🌱 Satu aksi kecil, perubahan besar untuk lingkungan!
+    </p>
+   </section>
+
+   <!-- tampilan menu level -->
+   <section class="screen" id="levels">
+    <div class="heading">
+     <button class="back" type="button">
+      ←
+     </button>
+     <h2>
+      Pilih Level · SIGAP ECO QUIZ
+     </h2>
+    </div>
+    <p class="legend" id="legend">
+     🟢 Mudah 1–15  🟠 Sedang 16–30  🔴 Sulit 31–50
+    </p>
+    <div class="level-grid" id="levelGrid">
+    </div>
+    <p class="foot">
+     Jawab minimal 1 soal dengan benar untuk membuka level berikutnya (jika 3 soal salah semua, level berikutnya tetap terkunci).
+    </p>
+   </section>
+
+   <!-- tampilan menu pengaturan -->
+   <section class="screen" id="settings">
+    <div class="heading">
+     <button class="back" type="button">
+      ←
+     </button>
+     <h2>
+      Pengaturan
+     </h2>
+    </div>
+    <div class="panel">
+     <div class="setting">
+      <span>
+       🔊 Efek Suara
+      </span>
+      <button class="toggle" id="soundToggle" type="button">
+       AKTIF
+      </button>
+     </div>
+     <div class="setting">
+      <span>
+       🎵 Musik
+      </span>
+      <button class="toggle" id="musicToggle" type="button">
+       MATI
+      </button>
+     </div>
+     <div class="setting">
+      <span id="readerSettingLabel">🗣️ Pembaca Soal</span>
+      <button class="toggle" id="readerToggle" type="button" aria-pressed="true">AKTIF</button>
+     </div>
+     <div class="setting">
+      <span>
+       🌐 Bahasa
+      </span>
+      <div>
+       <button class="lang active" data-lang="id" type="button">
+        Indonesia
+       </button>
+       <button class="lang" data-lang="en" type="button">
+        English
+       </button>
+      </div>
+     </div>
+    </div>
+    <p class="foot">
+     Atur suara sesuai kenyamananmu.
+    </p>
+   </section>
+
+   <!-- tampilan menu papan skor -->
+   <section class="screen" id="scores">
+    <div class="heading">
+     <button class="back" type="button">
+      ←
+     </button>
+     <h2>
+      🏆 Papan Skor · SIGAP ECO QUIZ
+     </h2>
+    </div>
+    <div class="score-actions score-actions-top">
+     <button class="delete-scores" id="deleteAllScores" type="button">
+      🗑️ HAPUS SEMUA SKOR PEMAIN
+     </button>
+    </div>
+    <div class="panel">
+     <div class="scorehead">
+      <b>
+       #
+      </b>
+      <b>
+       Nama Pemain
+      </b>
+      <b>
+       Skor
+      </b>
+     </div>
+     <div id="scoreRows">
+     </div>
+    </div>
+   </section>
+
+   <!-- tampilan di dalam permainan -->
+   <section class="screen" id="game">
+    <div class="gamebar">
+     <button class="mini" id="exitGame" type="button">
+      ✕
+     </button>
+     <div>
+      <small id="categoryLabel">
+       SIGAP ECO QUIZ
+      </small>
+      <b id="levelLabel">
+       LEVEL 1
+      </b>
+     </div>
+     <strong>
+      ⭐
+      <span id="score">
+       0
+      </span>
+     </strong>
+    </div>
+    <div class="timerline">
+     <b id="questionNo">
+      SOAL 1/3
+     </b>
+     <div class="track">
+      <i id="timerBar">
+      </i>
+     </div>
+     <b>
+      ⏱
+      <span id="time">
+       40
+      </span>
+      s
+     </b>
+    </div>
+    <article class="question">
+     <div id="qEmoji">
+      🌱
+     </div>
+     <small>
+      PILIH JAWABAN YANG TEPAT
+     </small>
+     <h2 id="questionText" aria-live="polite">
+      Pertanyaan
+     </h2>
+     <div class="reader-controls">
+      <button class="reader-button" id="readQuestionBtn" type="button">🔊 BACA SOAL</button>
+      <button class="reader-button secondary-reader" id="stopReadingBtn" type="button">⏹ BERHENTI</button>
+     </div>
+    </article>
+    <div class="answers" id="answers">
+    </div>
+    <p class="feedback" id="feedback">
+    </p>
+    <div class="dalil-box" id="dalilBox" hidden>
+     <small class="dalil-label" id="dalilLabel">📜 DALIL TERKAIT</small>
+     <p id="dalilText"></p>
+    </div>
+   </section>
+   <section class="screen result" id="result">
+    <div class="medal" id="resultMedal">
+     🏅
+    </div>
+    <p class="tag" id="resultTag">
+     TANTANGAN SELESAI
+    </p>
+    <h2 id="resultTitle">
+     LEVEL SELESAI!
+    </h2>
+    <p id="resultInfo">
+     Kategori SIGAP ECO QUIZ · Level 1
+    </p>
+    <p class="unlock-status" id="unlockStatus"></p>
+    <div class="times" id="times">
+    </div>
+    <div class="total">
+     SKOR LEVEL
+     <b id="finalScore">
+      0
+     </b>
+    </div>
+    <div class="result-dalils" id="resultDalils">
+     <h3>📜 Dalil Soal Level Ini</h3>
+     <div id="resultDalilList"></div>
+    </div>
+    <button class="primary" id="nextLevel" type="button">
+     LEVEL BERIKUTNYA →
+    </button>
+    <button class="secondary" id="homeResult" type="button">
+     MENU UTAMA
+    </button>
+   </section>
+  </main>
+  <div class="toast" id="toast">
+  </div>
+  <script src="script.js">
+  </script>
+ </body>
+</html>
